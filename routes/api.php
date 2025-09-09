@@ -1,6 +1,10 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PatientController;
+use App\Http\Controllers\Api\AppointmentController;
+use App\Http\Controllers\Api\ConsentFormController;
+use App\Http\Controllers\Api\CommunicationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -30,39 +34,32 @@ Route::middleware('auth:sanctum')->group(function () {
         // Role-based restrictions will be implemented at controller level if needed
         
         // Patient management routes
-        Route::get('/patients', function () {
-            return response()->json(['message' => 'Patient list - implementation needed']);
-        });
-        
-        Route::post('/patients', function () {
-            return response()->json(['message' => 'Create patient - implementation needed']);
-        });
-
-        // Document management routes
-        Route::get('/documents', function () {
-            return response()->json(['message' => 'Document list - implementation needed']);
-        });
-        
-        Route::post('/documents', function () {
-            return response()->json(['message' => 'Upload document - implementation needed']);
-        });
+        Route::apiResource('patients', PatientController::class);
 
         // Appointment management routes
-        Route::get('/appointments', function () {
-            return response()->json(['message' => 'Appointment list - implementation needed']);
-        });
-        
-        Route::post('/appointments', function () {
-            return response()->json(['message' => 'Create appointment - implementation needed']);
-        });
+        Route::apiResource('appointments', AppointmentController::class);
+        Route::post('/appointments/{appointment}/confirm', [AppointmentController::class, 'confirm']);
+
+        // Consent form management routes
+        Route::apiResource('consent-forms', ConsentFormController::class);
 
         // Communication routes
+        Route::apiResource('communications', CommunicationController::class)->only(['index', 'store', 'show']);
         Route::post('/communications/whatsapp', function () {
             return response()->json(['message' => 'Send WhatsApp - implementation needed']);
         });
         
         Route::post('/communications/reminder', function () {
             return response()->json(['message' => 'Send reminder - implementation needed']);
+        });
+
+        // Document management routes (placeholder for future implementation)
+        Route::get('/documents', function () {
+            return response()->json(['message' => 'Document list - implementation needed']);
+        });
+        
+        Route::post('/documents', function () {
+            return response()->json(['message' => 'Upload document - implementation needed']);
         });
 
         // Lab communication routes

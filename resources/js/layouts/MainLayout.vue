@@ -1,0 +1,426 @@
+<template>
+  <div class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
+    <!-- Mobile menu button - positioned at top following Flowbite pattern -->
+    <button 
+      data-drawer-target="default-sidebar" 
+      data-drawer-toggle="default-sidebar" 
+      aria-controls="default-sidebar" 
+      type="button" 
+      class="inline-flex items-center p-2 mt-2 ms-3 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+      @click="toggleSidebar"
+      ref="menuBtn"
+    >
+      <span class="sr-only">Open sidebar</span>
+      <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+        <path clip-rule="evenodd" fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
+      </svg>
+    </button>
+
+    <!-- Mobile backdrop overlay -->
+    <div 
+      v-if="sidebarOpen && isMobile" 
+      class="fixed inset-0 z-30 bg-gray-900/50 sm:hidden"
+      @click="closeSidebar"
+    ></div>
+
+    <!-- Sidebar following exact Flowbite structure -->
+    <aside 
+      id="default-sidebar" 
+      :class="[
+        'fixed top-0 left-0 z-40 w-80 h-screen transition-transform duration-300 ease-in-out',
+        isMobile ? (sidebarOpen ? 'translate-x-0' : '-translate-x-full') : 'translate-x-0'
+      ]" 
+      aria-label="Sidebar"
+      ref="sidebar"
+    >
+      <div class="h-full flex flex-col bg-white shadow-xl border-r border-gray-100">
+        <!-- Logo Section -->
+        <div class="flex-shrink-0 px-6 py-6 bg-gradient-to-r from-dental-600 via-dental-500 to-dental-600">
+          <div class="text-center">
+            <div class="w-12 h-12 mx-auto mb-2 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/30">
+              <i class="fas fa-tooth text-white text-2xl"></i>
+            </div>
+            <h1 class="text-lg font-bold text-white tracking-wide">Clinica Bonacina</h1>
+            <p class="text-xs text-dental-100 font-medium">Centro Odontoiatrico</p>
+          </div>
+        </div>
+
+        <!-- Navigation Items - scrollable area -->
+        <div class="flex-1 overflow-y-auto px-3 py-4">
+          <ul class="space-y-2 font-medium">
+            <li v-for="item in navigationItems" :key="item.name">
+              <router-link 
+                :to="item.to"
+                :class="[
+                  'flex items-center p-3 text-gray-700 rounded-lg hover:bg-gray-50 hover:text-gray-900 group transition-all duration-200',
+                  isActiveRoute(item.activeRoutes) ? 'bg-dental-500 text-white shadow-lg' : ''
+                ]"
+                @click="onNavItemClick"
+              >
+                <i :class="[
+                  item.icon,
+                  'w-5 h-5 transition duration-200',
+                  isActiveRoute(item.activeRoutes) ? 'text-white' : 'text-gray-500 group-hover:text-gray-700'
+                ]"></i>
+                <span class="ms-3 font-medium">{{ item.name }}</span>
+              </router-link>
+            </li>
+          </ul>
+        </div>
+
+        <!-- User section at bottom - fixed -->
+        <div class="flex-shrink-0 p-4 border-t border-gray-200 bg-white">
+          <div class="flex items-center p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-all duration-200">
+            <div class="flex-shrink-0">
+              <div class="w-10 h-10 bg-gradient-to-br from-dental-400 to-dental-600 rounded-lg flex items-center justify-center shadow-lg">
+                <span class="text-sm font-bold text-white">
+                  {{ userInitials }}
+                </span>
+              </div>
+            </div>
+            <div class="ml-3 flex-1 min-w-0">
+              <p class="text-sm font-semibold text-gray-900 truncate">{{ authStore.userName }}</p>
+              <p class="text-xs text-gray-600 truncate">{{ authStore.userEmail }}</p>
+            </div>
+            <button
+              @click="logout"
+              ref="logoutBtn"
+              class="ml-2 p-2 rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-200 transition-all duration-200 group"
+              title="Logout"
+            >
+              <i class="fas fa-sign-out-alt text-sm"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content area with proper margin for sidebar -->
+    <div :class="['p-4', isMobile ? '' : 'ml-80']">
+      <div class="flex-1 lg:flex lg:flex-col">
+      <!-- Top bar -->
+      <div class="sticky top-0 z-10 glass-morphism border-b border-white/20 backdrop-blur-xl">
+        <div class="flex items-center justify-between h-18 px-6">
+
+          <!-- Page title and breadcrumb -->
+          <div class="flex-1 lg:flex-none">
+            <div class="flex items-center space-x-3">
+              <div v-if="breadcrumb" class="hidden sm:flex items-center space-x-2 text-sm text-gray-500">
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span>{{ breadcrumb }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search and actions -->
+          <div class="flex items-center space-x-4">
+            <!-- Search (desktop only) -->
+            <div class="hidden md:block relative">
+              <div class="relative group">
+                <input
+                  type="text"
+                  placeholder="Cerca pazienti..."
+                  class="w-80 pl-12 pr-4 py-3 rounded-2xl border-0 bg-white/60 backdrop-blur-sm placeholder-gray-500 focus:bg-white focus:ring-2 focus:ring-dental-500/50 transition-all duration-200 shadow-lg"
+                  v-model="searchQuery"
+                  @keyup.enter="handleSearch"
+                  @focus="onSearchFocus"
+                  @blur="onSearchBlur"
+                  ref="searchInput"
+                >
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center">
+                  <i class="fas fa-search text-gray-400 group-focus-within:text-dental-500 transition-colors duration-200"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="flex items-center space-x-2">
+              <!-- Notifications -->
+              <button 
+                ref="notificationBtn"
+                class="relative p-3 text-gray-600 hover:text-dental-600 hover:bg-white/50 rounded-2xl transition-all duration-200 group"
+                @click="toggleNotifications"
+              >
+                <i class="fas fa-bell text-lg group-hover:scale-110 transition-transform duration-200"></i>
+                <span v-if="notificationCount > 0" class="absolute -top-1 -right-1 w-5 h-5 bg-danger-500 text-white text-xs rounded-full flex items-center justify-center font-bold animate-pulse">
+                  {{ notificationCount }}
+                </span>
+              </button>
+
+              <!-- Theme toggle -->
+              <button 
+                ref="themeBtn"
+                class="p-3 text-gray-600 hover:text-dental-600 hover:bg-white/50 rounded-2xl transition-all duration-200 group"
+                @click="toggleTheme"
+              >
+                <i class="fas fa-sun text-lg group-hover:rotate-180 transition-transform duration-300"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page content with smooth transitions -->
+      <main class="flex-1 overflow-y-auto p-8">
+        <router-view />
+      </main>
+      </div>
+    </div>
+
+    <!-- Notification panel -->
+    <Transition
+      enter-active-class="transition-all duration-300 ease-out"
+      enter-from-class="opacity-0 translate-x-full"
+      enter-to-class="opacity-100 translate-x-0"
+      leave-active-class="transition-all duration-200 ease-in"
+      leave-from-class="opacity-100 translate-x-0"
+      leave-to-class="opacity-0 translate-x-full"
+    >
+      <div 
+        v-if="showNotifications"
+        class="fixed top-24 right-4 w-80 max-h-96 glass-morphism rounded-2xl shadow-2xl border border-white/20 overflow-hidden z-50"
+      >
+        <div class="p-4 border-b border-white/10">
+          <h3 class="font-semibold text-gray-900">Notifiche</h3>
+        </div>
+        <div class="p-4 text-sm text-gray-600">
+          <p>Nessuna notifica al momento</p>
+        </div>
+      </div>
+    </Transition>
+  </div>
+</template>
+
+<script>
+import { useAuthStore } from '@/stores/auth';
+import { usePatientsStore } from '@/stores/patients';
+import { computed, ref, onMounted, onUnmounted, nextTick } from 'vue';
+import { useRouter } from 'vue-router';
+import AnimationService from '@/services/animations.service';
+
+// FontAwesome icon classes for navigation
+const iconClasses = {
+  dashboard: 'fas fa-chart-pie',
+  patients: 'fas fa-user-injured', 
+  appointments: 'fas fa-calendar-alt'
+};
+
+export default {
+  name: 'MainLayout',
+  setup() {
+    const authStore = useAuthStore();
+    const patientsStore = usePatientsStore();
+    const router = useRouter();
+    
+    const sidebarOpen = ref(false);
+    const searchQuery = ref('');
+    const showNotifications = ref(false);
+    const notificationCount = ref(3);
+    const isMobile = ref(window.innerWidth < 640); // sm breakpoint following Flowbite
+
+    // Refs for animations
+    const sidebar = ref(null);
+    const menuBtn = ref(null);
+    const logoutBtn = ref(null);
+    const searchInput = ref(null);
+    const notificationBtn = ref(null);
+    const themeBtn = ref(null);
+
+    const navigationItems = [
+      {
+        name: 'Dashboard',
+        to: '/',
+        icon: iconClasses.dashboard,
+        activeRoutes: ['Dashboard']
+      },
+      {
+        name: 'Pazienti',
+        to: '/patients',
+        icon: iconClasses.patients,
+        activeRoutes: ['PatientList', 'PatientDetail']
+      },
+      {
+        name: 'Appuntamenti',
+        to: '/appointments',
+        icon: iconClasses.appointments,
+        activeRoutes: ['AppointmentCalendar']
+      }
+    ];
+
+    const userInitials = computed(() => {
+      const name = authStore.userName;
+      if (name) {
+        const parts = name.split(' ');
+        return parts.map(part => part.charAt(0).toUpperCase()).join('').substring(0, 2);
+      }
+      return 'U';
+    });
+
+    const pageTitle = computed(() => {
+      const routeName = router.currentRoute.value.name;
+      const titles = {
+        'Dashboard': 'Dashboard',
+        'PatientList': 'Gestione Pazienti',
+        'PatientDetail': 'Dettagli Paziente',
+        'AppointmentCalendar': 'Calendario Appuntamenti'
+      };
+      return titles[routeName] || 'Clinica Bonacina';
+    });
+
+    const breadcrumb = computed(() => {
+      const routeName = router.currentRoute.value.name;
+      const breadcrumbs = {
+        'PatientDetail': 'Dettagli',
+        'AppointmentCalendar': 'Calendario'
+      };
+      return breadcrumbs[routeName] || null;
+    });
+
+    const isActiveRoute = (activeRoutes) => {
+      return activeRoutes.includes(router.currentRoute.value.name);
+    };
+
+    const toggleSidebar = () => {
+      sidebarOpen.value = !sidebarOpen.value;
+      
+      // Button animation
+      if (menuBtn.value) {
+        AnimationService.buttonPress(menuBtn.value);
+      }
+    };
+
+    const closeSidebar = () => {
+      sidebarOpen.value = false;
+    };
+
+    const toggleNotifications = () => {
+      showNotifications.value = !showNotifications.value;
+      
+      // Button animation
+      if (notificationBtn.value) {
+        AnimationService.buttonPress(notificationBtn.value);
+      }
+    };
+
+    const toggleTheme = () => {
+      // Theme toggle logic would go here
+      console.log('Theme toggled');
+      
+      // Button animation
+      if (themeBtn.value) {
+        AnimationService.buttonPress(themeBtn.value);
+      }
+    };
+
+    const logout = async () => {
+      // Logout button animation
+      if (logoutBtn.value) {
+        AnimationService.buttonPress(logoutBtn.value);
+      }
+      
+      await authStore.logout();
+      router.push('/login');
+    };
+
+    const handleSearch = () => {
+      if (searchQuery.value.trim()) {
+        patientsStore.searchPatients(searchQuery.value.trim());
+        
+        // Navigate to patients page if not already there
+        if (router.currentRoute.value.name !== 'PatientList') {
+          router.push('/patients');
+        }
+      }
+    };
+
+    const onSearchFocus = () => {
+      if (searchInput.value) {
+        AnimationService.fieldFocus(searchInput.value);
+      }
+    };
+
+    const onSearchBlur = () => {
+      if (searchInput.value) {
+        AnimationService.fieldBlur(searchInput.value);
+      }
+    };
+
+    const onNavItemClick = () => {
+      if (isMobile.value) {
+        sidebarOpen.value = false;
+      }
+    };
+
+    const onPageEnter = (element) => {
+      AnimationService.pageEnter(element, () => {});
+    };
+
+    const onPageLeave = (element, done) => {
+      AnimationService.pageLeave(element, done);
+    };
+
+    const handleResize = () => {
+      isMobile.value = window.innerWidth < 640; // sm breakpoint
+      if (!isMobile.value) {
+        sidebarOpen.value = false;
+      }
+    };
+
+    // Close notifications when clicking outside
+    const handleClickOutside = (event) => {
+      if (showNotifications.value && notificationBtn.value && !notificationBtn.value.contains(event.target)) {
+        showNotifications.value = false;
+      }
+    };
+
+    onMounted(() => {
+      window.addEventListener('resize', handleResize);
+      document.addEventListener('click', handleClickOutside);
+      
+      // Initial animations
+      nextTick(() => {
+        if (sidebar.value) {
+          AnimationService.sidebarSlideIn(sidebar.value);
+        }
+      });
+    });
+
+    onUnmounted(() => {
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('click', handleClickOutside);
+      AnimationService.killAll();
+    });
+
+    return {
+      authStore,
+      sidebarOpen,
+      searchQuery,
+      showNotifications,
+      notificationCount,
+      isMobile,
+      navigationItems,
+      userInitials,
+      pageTitle,
+      breadcrumb,
+      sidebar,
+      menuBtn,
+      logoutBtn,
+      searchInput,
+      notificationBtn,
+      themeBtn,
+      isActiveRoute,
+      toggleSidebar,
+      closeSidebar,
+      toggleNotifications,
+      toggleTheme,
+      logout,
+      handleSearch,
+      onSearchFocus,
+      onSearchBlur,
+      onNavItemClick,
+      onPageEnter,
+      onPageLeave
+    };
+  }
+};
+</script>

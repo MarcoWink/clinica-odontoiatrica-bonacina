@@ -13,15 +13,36 @@ clinica-odontoiatrica-bonacina
 │  │     └─ UpdateUserProfileInformation.php
 │  ├─ Console
 │  │  └─ Commands
-│  │     └─ TestAuthSystem.php
+│  │     ├─ TestAuthSystem.php
+│  │     └─ TestFrontend.php
+│  ├─ Helpers
+│  │  └─ ApiResponse.php
 │  ├─ Http
 │  │  ├─ Controllers
 │  │  │  ├─ Api
-│  │  │  │  └─ AuthController.php
-│  │  │  └─ Controller.php
-│  │  └─ Middleware
-│  │     └─ CheckPermission.php
+│  │  │  │  ├─ AppointmentController.php
+│  │  │  │  ├─ AuthController.php
+│  │  │  │  ├─ CommunicationController.php
+│  │  │  │  ├─ ConsentFormController.php
+│  │  │  │  └─ PatientController.php
+│  │  │  ├─ Controller.php
+│  │  │  └─ PatientController.php
+│  │  ├─ Middleware
+│  │  │  └─ CheckPermission.php
+│  │  ├─ Requests
+│  │  │  ├─ StoreAppointmentRequest.php
+│  │  │  ├─ StorePatientRequest.php
+│  │  │  ├─ UpdateAppointmentRequest.php
+│  │  │  └─ UpdatePatientRequest.php
+│  │  └─ Resources
+│  │     ├─ AppointmentResource.php
+│  │     ├─ ConsentFormResource.php
+│  │     └─ PatientResource.php
 │  ├─ Models
+│  │  ├─ Appointment.php
+│  │  ├─ Communication.php
+│  │  ├─ ConsentForm.php
+│  │  ├─ Patient.php
 │  │  └─ User.php
 │  └─ Providers
 │     ├─ AppServiceProvider.php
@@ -52,6 +73,7 @@ clinica-odontoiatrica-bonacina
 ├─ database
 │  ├─ database.sqlite
 │  ├─ factories
+│  │  ├─ PatientFactory.php
 │  │  └─ UserFactory.php
 │  ├─ migrations
 │  │  ├─ 0001_01_01_000000_create_users_table.php
@@ -59,18 +81,23 @@ clinica-odontoiatrica-bonacina
 │  │  ├─ 0001_01_01_000002_create_jobs_table.php
 │  │  ├─ 2025_09_09_110845_create_personal_access_tokens_table.php
 │  │  ├─ 2025_09_09_110908_add_two_factor_columns_to_users_table.php
-│  │  └─ 2025_09_09_110930_create_permission_tables.php
+│  │  ├─ 2025_09_09_110930_create_permission_tables.php
+│  │  ├─ 2025_09_09_114052_create_patients_table.php
+│  │  ├─ 2025_09_09_114126_create_appointments_table.php
+│  │  ├─ 2025_09_09_114129_create_consent_forms_table.php
+│  │  └─ 2025_09_09_114130_create_communications_table.php
 │  └─ seeders
 │     ├─ DatabaseSeeder.php
+│     ├─ PatientSeeder.php
 │     └─ RolesAndPermissionsSeeder.php
 ├─ docs
 │  ├─ authentication_implementation_plan.md
-│  ├─ authentication_system_status.md
-│  ├─ domain_configuration_summary.md
+│  ├─ backend_development_instructions.md
 │  └─ progetto_ai_clinica.md
 ├─ package-lock.json
 ├─ package.json
 ├─ phpunit.xml
+├─ postcss.config.js
 ├─ public
 │  ├─ .htaccess
 │  ├─ favicon.ico
@@ -82,8 +109,39 @@ clinica-odontoiatrica-bonacina
 │  │  └─ app.css
 │  ├─ js
 │  │  ├─ app.js
-│  │  └─ bootstrap.js
+│  │  ├─ App.vue
+│  │  ├─ bootstrap.js
+│  │  ├─ components
+│  │  │  ├─ forms
+│  │  │  ├─ layout
+│  │  │  └─ ui
+│  │  │     ├─ AppointmentCard.vue
+│  │  │     ├─ PatientCard.vue
+│  │  │     └─ StatCard.vue
+│  │  ├─ layouts
+│  │  │  └─ MainLayout.vue
+│  │  ├─ router
+│  │  │  └─ index.js
+│  │  ├─ services
+│  │  │  ├─ api.js
+│  │  │  ├─ appointment.service.js
+│  │  │  ├─ auth.service.js
+│  │  │  └─ patient.service.js
+│  │  ├─ stores
+│  │  │  ├─ appointments.js
+│  │  │  ├─ auth.js
+│  │  │  └─ patients.js
+│  │  ├─ types
+│  │  └─ views
+│  │     ├─ appointments
+│  │     │  └─ AppointmentCalendar.vue
+│  │     ├─ Dashboard.vue
+│  │     ├─ Login.vue
+│  │     └─ patients
+│  │        ├─ PatientDetail.vue
+│  │        └─ PatientList.vue
 │  └─ views
+│     ├─ app.blade.php
 │     └─ welcome.blade.php
 ├─ routes
 │  ├─ api.php
@@ -110,6 +168,7 @@ clinica-odontoiatrica-bonacina
 │  │     ├─ 5c4017cb2b265564286fa813a33b0ece.php
 │  │     ├─ 6107c2fdd57ccd9a2123b607f7ddfc5b.php
 │  │     ├─ 6682f8053ca6e27c5c49c45eb7d2709a.php
+│  │     ├─ 7eb8c074705a294f4dd4632d96875134.php
 │  │     ├─ 82b7902ab84ca482f35b15523d631592.php
 │  │     ├─ 9da4a49f6d64a62cc48f753d013ac10f.php
 │  │     ├─ a7d7407900bd3fbf53b7abfc84f0016d.php
@@ -118,12 +177,16 @@ clinica-odontoiatrica-bonacina
 │  │     ├─ bdeaa6ab281caacb55138514e48a7449.php
 │  │     └─ debf0af3524c110c5dd173c586d98c91.php
 │  └─ logs
+├─ tailwind.config.js
 ├─ tests
 │  ├─ Feature
 │  │  └─ ExampleTest.php
 │  ├─ TestCase.php
 │  └─ Unit
 │     └─ ExampleTest.php
+├─ test_appointment.json
+├─ test_login.json
+├─ test_token.php
 └─ vite.config.js
 
 ```
