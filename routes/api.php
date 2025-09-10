@@ -5,6 +5,8 @@ use App\Http\Controllers\Api\PatientController;
 use App\Http\Controllers\Api\AppointmentController;
 use App\Http\Controllers\Api\ConsentFormController;
 use App\Http\Controllers\Api\CommunicationController;
+use App\Http\Controllers\Api\ZapierWebhookController;
+use App\Http\Controllers\Api\ZapierTestController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -86,4 +88,45 @@ Route::middleware('auth:sanctum')->group(function () {
             'email_verified' => $request->user()->hasVerifiedEmail(),
         ]);
     });
+});
+
+/*
+|--------------------------------------------------------------------------
+| Zapier Integration Routes
+|--------------------------------------------------------------------------
+| Routes for Zapier webhook integration
+*/
+
+// Public Zapier webhook endpoints (no authentication required from Zapier)
+Route::prefix('zapier')->group(function () {
+    // Main webhook endpoint for receiving webhooks from Zapier
+    Route::post('/webhook', [ZapierWebhookController::class, 'handleWebhook']);
+    
+    // Specific event webhook endpoints
+    Route::post('/webhook/{eventType}', [ZapierWebhookController::class, 'handleEventWebhook']);
+    
+    // Health check endpoint for Zapier
+    Route::get('/health', [ZapierWebhookController::class, 'healthCheck']);
+    
+    // Public stats endpoint (limited info)
+    Route::get('/stats', [ZapierWebhookController::class, 'getStats']);
+});
+
+// Protected Zapier test and management endpoints
+Route::middleware('auth:sanctum')->prefix('zapier')->group(function () {
+    
+    // Test endpoints for development and debugging
+    Route::prefix('test')->group(function () {
+        Route::get('/send-patient', [ZapierTestController::class, 'testSendPatient']);
+        Route::get('/send-appointment', [ZapierTestController::class, 'testSendAppointment']);
+        Route::get('/fire-events', [ZapierTestController::class, 'testFireEvents']);
+        Route::get('/zapier-endpoint', [ZapierTestController::class, 'testZapierEndpoint']);
+        Route::post('/receive', [ZapierTestController::class, 'testReceiveWebhook']);
+        Route::get('/status', [ZapierTestController::class, 'getStatus']);
+        Route::get('/configuration', [ZapierTestController::class, 'testConfiguration']);
+    });
+    
+    // Management endpoints
+    Route::get('/logs', [ZapierTestController::class, 'getLogs']);
+    Route::post('/cleanup-logs', [ZapierTestController::class, 'cleanupLogs']);
 });
