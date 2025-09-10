@@ -94,6 +94,14 @@ return [
             'processors' => [PsrLogMessageProcessor::class],
         ],
 
+        'zapier' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/zapier.log'),
+            'level' => env('ZAPIER_LOG_LEVEL', 'info'),
+            'days' => env('ZAPIER_LOG_DAYS', 14),
+            'replace_placeholders' => true,
+        ],
+
         'stderr' => [
             'driver' => 'monolog',
             'level' => env('LOG_LEVEL', 'debug'),
