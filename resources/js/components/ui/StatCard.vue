@@ -14,7 +14,7 @@
             iconColorClasses[color]
           ]"
         >
-          <component :is="iconComponent" class="w-7 h-7 text-white stat-icon" />
+          <i :class="iconClass" class="text-white stat-icon text-xl"></i>
         </div>
         
         <div class="flex-1 min-w-0">
@@ -35,24 +35,14 @@
                   trend > 0 ? 'bg-success-100' : trend < 0 ? 'bg-danger-100' : 'bg-gray-100'
                 ]"
               >
-                <svg 
+                <i 
                   v-if="trend > 0" 
-                  class="w-3 h-3 text-success-600" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M7 17l9.2-9.2M17 8v9m-9-9h9"></path>
-                </svg>
-                <svg 
+                  class="fas fa-arrow-up text-success-600 text-xs"
+                ></i>
+                <i 
                   v-else-if="trend < 0" 
-                  class="w-3 h-3 text-danger-600" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M17 17l-9.2-9.2M8 16V7m9 9H8"></path>
-                </svg>
+                  class="fas fa-arrow-down text-danger-600 text-xs"
+                ></i>
               </div>
               <span 
                 :class="[
@@ -72,16 +62,14 @@
       <!-- Additional visual element -->
       <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <div :class="['w-8 h-8 rounded-lg flex items-center justify-center', lightColorClasses[color]]">
-          <svg class="w-4 h-4" :class="iconTextColorClasses[color]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-          </svg>
+          <i class="fas fa-chevron-right" :class="iconTextColorClasses[color]"></i>
         </div>
       </div>
     </div>
     
     <!-- Background decoration -->
     <div class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 opacity-5 group-hover:opacity-10 transition-opacity duration-300">
-      <component :is="iconComponent" class="w-full h-full" :class="iconTextColorClasses[color]" />
+      <i :class="[iconClass, 'text-8xl', iconTextColorClasses[color]]"></i>
     </div>
   </div>
 </template>
@@ -171,46 +159,16 @@ export default {
       indigo: 'text-indigo-600'
     };
 
-    const iconComponents = {
-      users: {
-        template: `
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-          </svg>
-        `
-      },
-      calendar: {
-        template: `
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-          </svg>
-        `
-      },
-      clock: {
-        template: `
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-          </svg>
-        `
-      },
-      exclamation: {
-        template: `
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-          </svg>
-        `
-      },
-      chart: {
-        template: `
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-          </svg>
-        `
-      }
+    const iconClasses = {
+      users: 'fas fa-users',
+      calendar: 'fas fa-calendar-alt',
+      clock: 'fas fa-clock',
+      exclamation: 'fas fa-exclamation-triangle',
+      chart: 'fas fa-chart-bar'
     };
 
-    const iconComponent = computed(() => {
-      return iconComponents[props.icon] || iconComponents.chart;
+    const iconClass = computed(() => {
+      return iconClasses[props.icon] || iconClasses.chart;
     });
 
     const formattedValue = computed(() => {
@@ -266,7 +224,7 @@ export default {
       iconColorClasses,
       lightColorClasses,
       iconTextColorClasses,
-      iconComponent,
+      iconClass,
       formattedValue,
       onHover,
       onHoverOut

@@ -17,9 +17,7 @@
           <div class="flex-1 min-w-0">
             <div class="flex items-center space-x-4 mb-4">
               <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/30 pulse-slow">
-                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
+                <i class="fas fa-arrow-down w-8 h-8 text-white text-2xl"></i>
               </div>
               <div>
                 <h1 class="text-3xl font-bold mb-2">Benvenuto, {{ authStore.userName }}!</h1>
@@ -66,15 +64,13 @@
     </div>
 
     <!-- Main Content Grid -->
-    <div ref="mainContent" class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+    <div ref="mainContent" class="grid grid-cols-1 xl:grid-cols-3 gap-4 md:gap-8">
       <!-- Today's Appointments -->
       <div class="xl:col-span-2 card-elevated p-6 hover:shadow-2xl transition-all duration-300">
         <div class="flex items-center justify-between mb-6">
           <div class="flex items-center space-x-3">
             <div class="w-10 h-10 bg-gradient-to-br from-success-400 to-success-600 rounded-xl flex items-center justify-center">
-              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
+              <i class="fas fa-calendar-alt text-white"></i>
             </div>
             <h3 class="text-xl font-bold text-gray-900">Appuntamenti di Oggi</h3>
           </div>
@@ -83,9 +79,7 @@
             class="btn-ghost text-dental-600 hover:text-dental-700"
           >
             Vedi tutti
-            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
+            <i class="fas fa-chevron-right ml-1"></i>
           </router-link>
         </div>
         
@@ -98,9 +92,7 @@
         
         <div v-else-if="!todayAppointments || todayAppointments.length === 0" class="text-center py-12">
           <div class="w-20 h-20 mx-auto mb-4 bg-gray-100 rounded-full flex items-center justify-center">
-            <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-            </svg>
+            <i class="fas fa-calendar-alt text-gray-400 text-2xl"></i>
           </div>
           <h4 class="text-lg font-semibold text-gray-900 mb-2">Nessun appuntamento</h4>
           <p class="text-gray-500">Non hai appuntamenti programmati per oggi</p>
@@ -125,9 +117,7 @@
           <div class="flex items-center justify-between mb-6">
             <div class="flex items-center space-x-3">
               <div class="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                </svg>
+                <i class="fas fa-users text-white"></i>
               </div>
               <h3 class="text-lg font-bold text-gray-900">Pazienti Recenti</h3>
             </div>
@@ -135,9 +125,7 @@
               to="/patients"
               class="btn-ghost text-dental-600 hover:text-dental-700"
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
+              <i class="fas fa-chevron-right"></i>
             </router-link>
           </div>
           
@@ -150,9 +138,7 @@
           
           <div v-else-if="!recentPatients || recentPatients.length === 0" class="text-center py-8">
             <div class="w-16 h-16 mx-auto mb-3 bg-gray-100 rounded-full flex items-center justify-center">
-              <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-              </svg>
+              <i class="fas fa-users text-gray-400 text-lg"></i>
             </div>
             <p class="text-gray-500 text-sm">Nessun paziente registrato</p>
           </div>
@@ -176,9 +162,7 @@
             <div class="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm">
               <div class="flex items-center space-x-3">
                 <div class="w-8 h-8 bg-success-100 rounded-lg flex items-center justify-center">
-                  <svg class="w-4 h-4 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
+                  <i class="fas fa-check text-success-600"></i>
                 </div>
                 <span class="text-sm font-medium text-gray-700">Completati</span>
               </div>
@@ -188,9 +172,7 @@
             <div class="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm">
               <div class="flex items-center space-x-3">
                 <div class="w-8 h-8 bg-warning-100 rounded-lg flex items-center justify-center">
-                  <svg class="w-4 h-4 text-warning-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                  </svg>
+                  <i class="fas fa-clock text-warning-600"></i>
                 </div>
                 <span class="text-sm font-medium text-gray-700">In corso</span>
               </div>
@@ -208,7 +190,7 @@
         <p class="text-gray-600">Gestisci pazienti e appuntamenti con un click</p>
       </div>
       
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <button
           ref="newPatientBtn"
           @click="openNewPatientModal"
@@ -216,9 +198,7 @@
         >
           <div class="text-center">
             <div class="w-12 h-12 mx-auto mb-4 bg-dental-100 group-hover:bg-white/20 rounded-2xl flex items-center justify-center transition-colors duration-300">
-              <svg class="w-6 h-6 text-dental-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-              </svg>
+              <i class="fas fa-plus text-dental-600 group-hover:text-white transition-colors duration-300"></i>
             </div>
             <h4 class="font-semibold text-gray-900 group-hover:text-white transition-colors duration-300">Nuovo Paziente</h4>
             <p class="text-sm text-gray-500 group-hover:text-dental-100 transition-colors duration-300 mt-1">Registra un nuovo paziente</p>
@@ -232,9 +212,7 @@
         >
           <div class="text-center">
             <div class="w-12 h-12 mx-auto mb-4 bg-primary-100 group-hover:bg-white/20 rounded-2xl flex items-center justify-center transition-colors duration-300">
-              <svg class="w-6 h-6 text-primary-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
+              <i class="fas fa-calendar-plus text-primary-600 group-hover:text-white transition-colors duration-300"></i>
             </div>
             <h4 class="font-semibold text-gray-900 group-hover:text-white transition-colors duration-300">Nuovo Appuntamento</h4>
             <p class="text-sm text-gray-500 group-hover:text-primary-100 transition-colors duration-300 mt-1">Prenota un appuntamento</p>
@@ -247,9 +225,7 @@
         >
           <div class="text-center">
             <div class="w-12 h-12 mx-auto mb-4 bg-success-100 group-hover:bg-white/20 rounded-2xl flex items-center justify-center transition-colors duration-300">
-              <svg class="w-6 h-6 text-success-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-              </svg>
+              <i class="fas fa-search text-success-600 group-hover:text-white transition-colors duration-300"></i>
             </div>
             <h4 class="font-semibold text-gray-900 group-hover:text-white transition-colors duration-300">Cerca Pazienti</h4>
             <p class="text-sm text-gray-500 group-hover:text-success-100 transition-colors duration-300 mt-1">Trova pazienti esistenti</p>
@@ -262,9 +238,7 @@
         >
           <div class="text-center">
             <div class="w-12 h-12 mx-auto mb-4 bg-warning-100 group-hover:bg-white/20 rounded-2xl flex items-center justify-center transition-colors duration-300">
-              <svg class="w-6 h-6 text-warning-600 group-hover:text-white transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-              </svg>
+              <i class="fas fa-calendar text-warning-600 group-hover:text-white transition-colors duration-300"></i>
             </div>
             <h4 class="font-semibold text-gray-900 group-hover:text-white transition-colors duration-300">Calendario</h4>
             <p class="text-sm text-gray-500 group-hover:text-warning-100 transition-colors duration-300 mt-1">Visualizza calendario</p>

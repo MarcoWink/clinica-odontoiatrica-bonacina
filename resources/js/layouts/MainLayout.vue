@@ -1,41 +1,58 @@
 <template>
   <div class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
-    <!-- Mobile menu button - positioned at top following Flowbite pattern -->
+    <!-- Mobile menu button - fixed positioning for better accessibility -->
     <button 
       data-drawer-target="default-sidebar" 
       data-drawer-toggle="default-sidebar" 
       aria-controls="default-sidebar" 
       type="button" 
-      class="inline-flex items-center p-2 mt-2 ms-3 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+      class="fixed top-4 left-4 z-50 inline-flex items-center justify-center w-12 h-12 text-gray-600 bg-white rounded-xl shadow-lg md:hidden hover:bg-gray-50 hover:text-dental-600 focus:outline-none focus:ring-2 focus:ring-dental-500/50 transition-all duration-200 border border-gray-200"
       @click="toggleSidebar"
       ref="menuBtn"
     >
-      <span class="sr-only">Open sidebar</span>
-      <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-        <path clip-rule="evenodd" fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
-      </svg>
+      <span class="sr-only">{{ sidebarOpen ? 'Close sidebar' : 'Open sidebar' }}</span>
+      <i :class="[
+        'fas transition-transform duration-300',
+        sidebarOpen ? 'fa-times rotate-180' : 'fa-bars'
+      ]"></i>
     </button>
 
-    <!-- Mobile backdrop overlay -->
-    <div 
-      v-if="sidebarOpen && isMobile" 
-      class="fixed inset-0 z-30 bg-gray-900/50 sm:hidden"
-      @click="closeSidebar"
-    ></div>
+    <!-- Mobile backdrop overlay with improved UX -->
+    <Transition
+      enter-active-class="transition-opacity duration-300 ease-out"
+      enter-from-class="opacity-0"
+      enter-to-class="opacity-100"
+      leave-active-class="transition-opacity duration-200 ease-in"
+      leave-from-class="opacity-100"
+      leave-to-class="opacity-0"
+    >
+      <div 
+        v-if="sidebarOpen && isMobile" 
+        class="fixed inset-0 z-30 bg-gray-900/60 backdrop-blur-sm md:hidden"
+        @click="closeSidebar"
+      ></div>
+    </Transition>
 
-    <!-- Sidebar following exact Flowbite structure -->
+    <!-- Sidebar with improved mobile responsiveness -->
     <aside 
       id="default-sidebar" 
-      :class="[
-        'fixed top-0 left-0 z-40 w-80 h-screen transition-transform duration-300 ease-in-out',
-        isMobile ? (sidebarOpen ? 'translate-x-0' : '-translate-x-full') : 'translate-x-0'
-      ]" 
+      :class="sidebarClasses" 
+      :style="sidebarStyles"
       aria-label="Sidebar"
       ref="sidebar"
     >
-      <div class="h-full flex flex-col bg-white shadow-xl border-r border-gray-100">
+      <div class="h-full flex flex-col border-r border-gray-100">
         <!-- Logo Section -->
-        <div class="flex-shrink-0 px-6 py-6 bg-gradient-to-r from-dental-600 via-dental-500 to-dental-600">
+        <div class="flex-shrink-0 px-6 py-6 bg-gradient-to-r from-dental-600 via-dental-500 to-dental-600 relative">
+          <!-- Close button for mobile -->
+          <button
+            v-if="isMobile"
+            @click="closeSidebar"
+            class="absolute top-4 right-4 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-colors duration-200"
+          >
+            <i class="fas fa-times text-white text-sm"></i>
+          </button>
+          
           <div class="text-center">
             <div class="w-12 h-12 mx-auto mb-2 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/30">
               <i class="fas fa-tooth text-white text-2xl"></i>
@@ -96,16 +113,18 @@
     </aside>
 
     <!-- Main content area with proper margin for sidebar -->
-    <div :class="['p-4', isMobile ? '' : 'ml-80']">
+    <div 
+      :class="['transition-all duration-300', isMobile ? 'pt-20 px-4 pb-4' : 'ml-80 p-4']"
+    >
       <div class="flex-1 lg:flex lg:flex-col">
       <!-- Top bar -->
       <div class="sticky top-0 z-10 glass-morphism border-b border-white/20 backdrop-blur-xl">
-        <div class="flex items-center justify-between h-18 px-6">
+        <div :class="['flex items-center justify-between h-18', isMobile ? 'px-4' : 'px-6']">
 
           <!-- Page title and breadcrumb -->
           <div class="flex-1 lg:flex-none">
             <div class="flex items-center space-x-3">
-              <div v-if="breadcrumb" class="hidden sm:flex items-center space-x-2 text-sm text-gray-500">
+              <div v-if="breadcrumb" class="hidden md:flex items-center space-x-2 text-sm text-gray-500">
                 <i class="fas fa-chevron-right text-xs"></i>
                 <span>{{ breadcrumb }}</span>
               </div>
@@ -161,7 +180,7 @@
       </div>
 
       <!-- Page content with smooth transitions -->
-      <main class="flex-1 overflow-y-auto p-8">
+      <main :class="['flex-1 overflow-y-auto', isMobile ? 'p-4' : 'p-8']">
         <router-view />
       </main>
       </div>
@@ -216,7 +235,7 @@ export default {
     const searchQuery = ref('');
     const showNotifications = ref(false);
     const notificationCount = ref(3);
-    const isMobile = ref(window.innerWidth < 640); // sm breakpoint following Flowbite
+    const isMobile = ref(window.innerWidth < 768); // md breakpoint for better mobile detection
 
     // Refs for animations
     const sidebar = ref(null);
@@ -274,6 +293,26 @@ export default {
         'AppointmentCalendar': 'Calendario'
       };
       return breadcrumbs[routeName] || null;
+    });
+
+    const sidebarClasses = computed(() => {
+      const baseClasses = 'fixed top-0 left-0 h-screen transition-transform duration-300 ease-in-out bg-white shadow-xl';
+      const widthClasses = isMobile.value ? 'w-72 z-50' : 'w-80 z-40';
+      
+      return `${baseClasses} ${widthClasses}`;
+    });
+
+    const sidebarStyles = computed(() => {
+      if (isMobile.value) {
+        // Forza il transform con CSS inline per essere sicuri
+        return {
+          transform: sidebarOpen.value ? 'translateX(0)' : 'translateX(-100%)'
+        };
+      } else {
+        return {
+          transform: 'translateX(0)'
+        };
+      }
     });
 
     const isActiveRoute = (activeRoutes) => {
@@ -359,11 +398,72 @@ export default {
       AnimationService.pageLeave(element, done);
     };
 
+
     const handleResize = () => {
-      isMobile.value = window.innerWidth < 640; // sm breakpoint
-      if (!isMobile.value) {
+      const wasMobile = isMobile.value;
+      isMobile.value = window.innerWidth < 768; // md breakpoint
+      
+      // Close sidebar when switching from mobile to desktop
+      if (wasMobile && !isMobile.value) {
         sidebarOpen.value = false;
       }
+      
+      // Ensure sidebar is closed when first loading on mobile
+      if (isMobile.value && sidebarOpen.value === undefined) {
+        sidebarOpen.value = false;
+      }
+    };
+
+    // Touch gesture handling for better mobile UX
+    let touchStartX = 0;
+    let touchStartY = 0;
+    
+    const handleTouchStart = (event) => {
+      if (!isMobile.value) return;
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    };
+
+    const handleTouchMove = (event) => {
+      if (!isMobile.value || !touchStartX || !touchStartY) return;
+      
+      const touchEndX = event.touches[0].clientX;
+      const touchEndY = event.touches[0].clientY;
+      
+      const deltaX = touchEndX - touchStartX;
+      const deltaY = touchEndY - touchStartY;
+      
+      // Prevent default if it's a horizontal swipe
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
+        event.preventDefault();
+      }
+    };
+
+    const handleTouchEnd = (event) => {
+      if (!isMobile.value || !touchStartX || !touchStartY) return;
+      
+      const touchEndX = event.changedTouches[0].clientX;
+      const touchEndY = event.changedTouches[0].clientY;
+      
+      const deltaX = touchEndX - touchStartX;
+      const deltaY = touchEndY - touchStartY;
+      
+      // Check if it's a swipe gesture (more horizontal than vertical)
+      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+        if (deltaX > 0 && touchStartX < 50) {
+          // Swipe right from left edge - open sidebar
+          if (!sidebarOpen.value) {
+            sidebarOpen.value = true;
+          }
+        } else if (deltaX < 0 && sidebarOpen.value) {
+          // Swipe left when sidebar is open - close sidebar
+          closeSidebar();
+        }
+      }
+      
+      // Reset touch coordinates
+      touchStartX = 0;
+      touchStartY = 0;
     };
 
     // Close notifications when clicking outside
@@ -374,8 +474,21 @@ export default {
     };
 
     onMounted(() => {
+      // Ensure proper initial state
+      handleResize();
+      
+      // Force sidebar closed on mobile at startup
+      if (isMobile.value) {
+        sidebarOpen.value = false;
+      }
+      
       window.addEventListener('resize', handleResize);
       document.addEventListener('click', handleClickOutside);
+      
+      // Add passive touch listeners to document for better performance
+      document.addEventListener('touchstart', handleTouchStart, { passive: true });
+      document.addEventListener('touchmove', handleTouchMove, { passive: false });
+      document.addEventListener('touchend', handleTouchEnd, { passive: true });
       
       // Initial animations
       nextTick(() => {
@@ -388,6 +501,9 @@ export default {
     onUnmounted(() => {
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('touchstart', handleTouchStart);
+      document.removeEventListener('touchmove', handleTouchMove);
+      document.removeEventListener('touchend', handleTouchEnd);
       AnimationService.killAll();
     });
 
@@ -402,6 +518,8 @@ export default {
       userInitials,
       pageTitle,
       breadcrumb,
+      sidebarClasses,
+      sidebarStyles,
       sidebar,
       menuBtn,
       logoutBtn,
@@ -419,7 +537,10 @@ export default {
       onSearchBlur,
       onNavItemClick,
       onPageEnter,
-      onPageLeave
+      onPageLeave,
+      handleTouchStart,
+      handleTouchMove,
+      handleTouchEnd
     };
   }
 };
