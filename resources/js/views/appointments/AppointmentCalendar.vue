@@ -3,8 +3,8 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Calendario Appuntamenti</h1>
-        <p class="mt-1 text-sm text-gray-600">
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Calendario Appuntamenti</h1>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
           Gestisci gli appuntamenti dei pazienti
         </p>
       </div>
@@ -27,18 +27,18 @@
         <div class="flex items-center space-x-4">
           <button
             @click="previousMonth"
-            class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md"
+            class="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
             </svg>
           </button>
-          <h2 class="text-lg font-semibold text-gray-900">
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
             {{ currentMonthYear }}
           </h2>
           <button
             @click="nextMonth"
-            class="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md"
+            class="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-md"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>

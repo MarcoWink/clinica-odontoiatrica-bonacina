@@ -1,12 +1,12 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
+  <div class="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 dark:from-gray-900 dark:via-gray-800 dark:to-slate-900">
     <!-- Mobile menu button - fixed positioning for better accessibility -->
     <button 
       data-drawer-target="default-sidebar" 
       data-drawer-toggle="default-sidebar" 
       aria-controls="default-sidebar" 
       type="button" 
-      class="fixed top-4 left-4 z-50 inline-flex items-center justify-center w-12 h-12 text-gray-600 bg-white rounded-xl shadow-lg md:hidden hover:bg-gray-50 hover:text-dental-600 focus:outline-none focus:ring-2 focus:ring-dental-500/50 transition-all duration-200 border border-gray-200"
+      class="fixed top-4 left-4 z-50 inline-flex items-center justify-center w-12 h-12 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 rounded-xl shadow-lg md:hidden hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-dental-600 dark:hover:text-dental-400 focus:outline-none focus:ring-2 focus:ring-dental-500/50 transition-all duration-200 border border-gray-200 dark:border-gray-600"
       @click="toggleSidebar"
       ref="menuBtn"
     >
@@ -41,9 +41,9 @@
       aria-label="Sidebar"
       ref="sidebar"
     >
-      <div class="h-full flex flex-col border-r border-gray-100">
+      <div class="h-full flex flex-col border-r border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
         <!-- Logo Section -->
-        <div class="flex-shrink-0 px-6 py-6 bg-gradient-to-r from-dental-600 via-dental-500 to-dental-600 relative">
+        <div class="flex-shrink-0 px-6 py-6 bg-gradient-to-r from-dental-600 via-dental-500 to-dental-600 dark:from-dental-700 dark:via-dental-600 dark:to-dental-700 relative">
           <!-- Close button for mobile -->
           <button
             v-if="isMobile"
@@ -69,15 +69,15 @@
               <router-link 
                 :to="item.to"
                 :class="[
-                  'flex items-center p-3 text-gray-700 rounded-lg hover:bg-gray-50 hover:text-gray-900 group transition-all duration-200',
-                  isActiveRoute(item.activeRoutes) ? 'bg-dental-500 text-white shadow-lg' : ''
+                  'flex items-center p-3 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white group transition-all duration-200',
+                  isActiveRoute(item.activeRoutes) ? 'bg-dental-500 dark:bg-dental-600 text-white shadow-lg' : ''
                 ]"
                 @click="onNavItemClick"
               >
                 <i :class="[
                   item.icon,
                   'w-5 h-5 transition duration-200',
-                  isActiveRoute(item.activeRoutes) ? 'text-white' : 'text-gray-500 group-hover:text-gray-700'
+                  isActiveRoute(item.activeRoutes) ? 'text-white' : 'text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-300'
                 ]"></i>
                 <span class="ms-3 font-medium">{{ item.name }}</span>
               </router-link>
@@ -86,8 +86,8 @@
         </div>
 
         <!-- User section at bottom - fixed -->
-        <div class="flex-shrink-0 p-4 border-t border-gray-200 bg-white">
-          <div class="flex items-center p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-all duration-200">
+        <div class="flex-shrink-0 p-4 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
+          <div class="flex items-center p-3 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition-all duration-200">
             <div class="flex-shrink-0">
               <div class="w-10 h-10 bg-gradient-to-br from-dental-400 to-dental-600 rounded-lg flex items-center justify-center shadow-lg">
                 <span class="text-sm font-bold text-white">
@@ -96,13 +96,13 @@
               </div>
             </div>
             <div class="ml-3 flex-1 min-w-0">
-              <p class="text-sm font-semibold text-gray-900 truncate">{{ authStore.userName }}</p>
-              <p class="text-xs text-gray-600 truncate">{{ authStore.userEmail }}</p>
+              <p class="text-sm font-semibold text-gray-900 dark:text-white truncate">{{ authStore.userName }}</p>
+              <p class="text-xs text-gray-600 dark:text-gray-300 truncate">{{ authStore.userEmail }}</p>
             </div>
             <button
               @click="logout"
               ref="logoutBtn"
-              class="ml-2 p-2 rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-200 transition-all duration-200 group"
+              class="ml-2 p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 transition-all duration-200 group"
               title="Logout"
             >
               <i class="fas fa-sign-out-alt text-sm"></i>
@@ -114,17 +114,17 @@
 
     <!-- Main content area with proper margin for sidebar -->
     <div 
-      :class="['transition-all duration-300', isMobile ? 'pt-20 px-4 pb-4' : 'ml-80 p-4']"
+      :class="['transition-all duration-300 min-h-screen', isMobile ? 'pt-20 px-4 pb-4' : 'ml-80']"
     >
       <div class="flex-1 lg:flex lg:flex-col">
       <!-- Top bar -->
-      <div class="sticky top-0 z-10 glass-morphism border-b border-white/20 backdrop-blur-xl">
+      <div class="sticky top-0 z-10 glass-morphism border-b border-white/20 dark:border-gray-700/20 backdrop-blur-xl">
         <div :class="['flex items-center justify-between h-18', isMobile ? 'px-4' : 'px-6']">
 
           <!-- Page title and breadcrumb -->
           <div class="flex-1 lg:flex-none">
             <div class="flex items-center space-x-3">
-              <div v-if="breadcrumb" class="hidden md:flex items-center space-x-2 text-sm text-gray-500">
+              <div v-if="breadcrumb" class="hidden md:flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
                 <i class="fas fa-chevron-right text-xs"></i>
                 <span>{{ breadcrumb }}</span>
               </div>
@@ -139,7 +139,7 @@
                 <input
                   type="text"
                   placeholder="Cerca pazienti..."
-                  class="w-80 pl-12 pr-4 py-3 rounded-2xl border-0 bg-white/60 backdrop-blur-sm placeholder-gray-500 focus:bg-white focus:ring-2 focus:ring-dental-500/50 transition-all duration-200 shadow-lg"
+                  class="w-80 pl-12 pr-4 py-3 rounded-2xl border-0 bg-white/60 dark:bg-gray-800/60 backdrop-blur-sm placeholder-gray-500 dark:placeholder-gray-400 text-gray-900 dark:text-white focus:bg-white dark:focus:bg-gray-800 focus:ring-2 focus:ring-dental-500/50 transition-all duration-200 shadow-lg"
                   v-model="searchQuery"
                   @keyup.enter="handleSearch"
                   @focus="onSearchFocus"
@@ -147,7 +147,7 @@
                   ref="searchInput"
                 >
                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center">
-                  <i class="fas fa-search text-gray-400 group-focus-within:text-dental-500 transition-colors duration-200"></i>
+                  <i class="fas fa-search text-gray-400 dark:text-gray-500 group-focus-within:text-dental-500 transition-colors duration-200"></i>
                 </div>
               </div>
             </div>
@@ -157,22 +157,23 @@
               <!-- Notifications -->
               <button 
                 ref="notificationBtn"
-                class="relative p-3 text-gray-600 hover:text-dental-600 hover:bg-white/50 rounded-2xl transition-all duration-200 group"
+                class="relative p-3 text-gray-600 hover:text-dental-600 hover:bg-white/50 dark:text-gray-400 dark:hover:text-dental-400 dark:hover:bg-gray-800/50 rounded-2xl transition-all duration-200 group"
                 @click="toggleNotifications"
               >
                 <i class="fas fa-bell text-lg group-hover:scale-110 transition-transform duration-200"></i>
-                <span v-if="notificationCount > 0" class="absolute -top-1 -right-1 w-5 h-5 bg-danger-500 text-white text-xs rounded-full flex items-center justify-center font-bold animate-pulse">
-                  {{ notificationCount }}
+                <span v-if="notificationsStore.unreadCount > 0" class="absolute -top-1 -right-1 w-5 h-5 bg-danger-500 text-white text-xs rounded-full flex items-center justify-center font-bold animate-pulse">
+                  {{ notificationsStore.unreadCount }}
                 </span>
               </button>
 
               <!-- Theme toggle -->
               <button 
                 ref="themeBtn"
-                class="p-3 text-gray-600 hover:text-dental-600 hover:bg-white/50 rounded-2xl transition-all duration-200 group"
+                class="p-3 text-gray-600 hover:text-dental-600 hover:bg-white/50 dark:text-gray-400 dark:hover:text-dental-400 dark:hover:bg-gray-800/50 rounded-2xl transition-all duration-200 group"
                 @click="toggleTheme"
+                :title="themeStore.themeLabel"
               >
-                <i class="fas fa-sun text-lg group-hover:rotate-180 transition-transform duration-300"></i>
+                <i :class="[themeStore.themeIcon, 'text-lg group-hover:rotate-180 transition-transform duration-300']"></i>
               </button>
             </div>
           </div>
@@ -196,15 +197,10 @@
       leave-to-class="opacity-0 translate-x-full"
     >
       <div 
-        v-if="showNotifications"
-        class="fixed top-24 right-4 w-80 max-h-96 glass-morphism rounded-2xl shadow-2xl border border-white/20 overflow-hidden z-50"
+        v-if="notificationsStore.showPanel"
+        class="fixed top-24 right-4 z-50"
       >
-        <div class="p-4 border-b border-white/10">
-          <h3 class="font-semibold text-gray-900">Notifiche</h3>
-        </div>
-        <div class="p-4 text-sm text-gray-600">
-          <p>Nessuna notifica al momento</p>
-        </div>
+        <NotificationPanel @close="notificationsStore.hidePanel" />
       </div>
     </Transition>
   </div>
@@ -213,9 +209,12 @@
 <script>
 import { useAuthStore } from '@/stores/auth';
 import { usePatientsStore } from '@/stores/patients';
+import { useNotificationsStore } from '@/stores/notifications';
+import { useThemeStore } from '@/stores/theme';
 import { computed, ref, onMounted, onUnmounted, nextTick } from 'vue';
 import { useRouter } from 'vue-router';
 import AnimationService from '@/services/animations.service';
+import NotificationPanel from '@/components/ui/NotificationPanel.vue';
 
 // FontAwesome icon classes for navigation
 const iconClasses = {
@@ -226,15 +225,18 @@ const iconClasses = {
 
 export default {
   name: 'MainLayout',
+  components: {
+    NotificationPanel
+  },
   setup() {
     const authStore = useAuthStore();
     const patientsStore = usePatientsStore();
+    const notificationsStore = useNotificationsStore();
+    const themeStore = useThemeStore();
     const router = useRouter();
     
     const sidebarOpen = ref(false);
     const searchQuery = ref('');
-    const showNotifications = ref(false);
-    const notificationCount = ref(3);
     const isMobile = ref(window.innerWidth < 768); // md breakpoint for better mobile detection
 
     // Refs for animations
@@ -296,7 +298,7 @@ export default {
     });
 
     const sidebarClasses = computed(() => {
-      const baseClasses = 'fixed top-0 left-0 h-screen transition-transform duration-300 ease-in-out bg-white shadow-xl';
+      const baseClasses = 'fixed top-0 left-0 h-screen transition-transform duration-300 ease-in-out bg-white dark:bg-gray-800 shadow-xl dark:shadow-2xl';
       const widthClasses = isMobile.value ? 'w-72 z-50' : 'w-80 z-40';
       
       return `${baseClasses} ${widthClasses}`;
@@ -333,7 +335,7 @@ export default {
     };
 
     const toggleNotifications = () => {
-      showNotifications.value = !showNotifications.value;
+      notificationsStore.togglePanel();
       
       // Button animation
       if (notificationBtn.value) {
@@ -342,8 +344,7 @@ export default {
     };
 
     const toggleTheme = () => {
-      // Theme toggle logic would go here
-      console.log('Theme toggled');
+      themeStore.toggleTheme();
       
       // Button animation
       if (themeBtn.value) {
@@ -468,12 +469,22 @@ export default {
 
     // Close notifications when clicking outside
     const handleClickOutside = (event) => {
-      if (showNotifications.value && notificationBtn.value && !notificationBtn.value.contains(event.target)) {
-        showNotifications.value = false;
+      if (notificationsStore.showPanel && notificationBtn.value && !notificationBtn.value.contains(event.target)) {
+        // Check if click is outside the notification panel
+        const panel = document.querySelector('.notification-panel');
+        if (panel && !panel.contains(event.target)) {
+          notificationsStore.hidePanel();
+        }
       }
     };
 
     onMounted(() => {
+      // Initialize theme
+      themeStore.initializeTheme();
+      
+      // Initialize sample notifications
+      notificationsStore.initializeSampleNotifications();
+      
       // Ensure proper initial state
       handleResize();
       
@@ -509,10 +520,10 @@ export default {
 
     return {
       authStore,
+      notificationsStore,
+      themeStore,
       sidebarOpen,
       searchQuery,
-      showNotifications,
-      notificationCount,
       isMobile,
       navigationItems,
       userInitials,

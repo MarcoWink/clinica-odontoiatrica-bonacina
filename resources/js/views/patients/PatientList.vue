@@ -3,8 +3,8 @@
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-gray-900">Gestione Pazienti</h1>
-        <p class="mt-1 text-sm text-gray-600">
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Gestione Pazienti</h1>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
           {{ totalPatients }} {{ totalPatients === 1 ? 'paziente registrato' : 'pazienti registrati' }}
         </p>
       </div>
